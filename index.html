@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Диалектные слова России — Кирилл и Мефодий</title>
+  <style>
+    :root {
+      --bg: #f6f0e2;
+      --paper: #fffaf0;
+      --ink: #3a2c1a;
+      --accent: #7a1f1f;
+      --accent-2: #a67c2d;
+      --green: #2f6b3b;
+      --red: #9b2d2d;
+      --shadow: rgba(58, 44, 26, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Georgia", "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top, rgba(166,124,45,0.08), transparent 35%),
+        linear-gradient(180deg, #f9f4e8 0%, #f2ead7 100%);
+      min-height: 100vh;
+    }
+
+    .ornament {
+      height: 14px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--accent) 0 18px,
+        var(--accent-2) 18px 36px
+      );
+      opacity: 0.9;
+    }
+
+    .app {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 2px solid rgba(166, 124, 45, 0.45);
+      border-radius: 20px;
+      box-shadow: 0 10px 24px var(--shadow);
+      padding: 24px;
+      margin-top: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before,
+    .card::after {
+      content: "❦";
+      position: absolute;
+      color: rgba(166,124,45,0.25);
+      font-size: 40px;
+      line-height: 1;
+    }
+
+    .card::before {
+      top: 12px;
+      left: 14px;
+    }
+
+    .card::after {
+      bottom: 12px;
+      right: 14px;
+    }
+
+    .title {
+      text-align: center;
+      color: var(--accent);
+      margin: 6px 0 10px;
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #5f4b2c;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin: 0 auto 20px;
+      max-width: 720px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 12px 4px 4px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid rgba(122,31,31,0.25);
+      border-radius: 999px;
+      background: rgba(166,124,45,0.08);
+      color: var(--accent);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .saints {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin: 18px 0;
+    }
+
+    .saint-box {
+      background: rgba(166,124,45,0.07);
+      border: 1px solid rgba(166,124,45,0.25);
+      border-radius: 16px;
+      padding: 12px 16px;
+      min-width: 220px;
+      text-align: center;
+    }
+
+    .saint-box .icon {
+      font-size: 34px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .info-block {
+      background: rgba(122,31,31,0.04);
+      border-left: 5px solid var(--accent-2);
+      padding: 14px 16px;
+      border-radius: 12px;
+      line-height: 1.6;
+      margin: 20px 0;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #8a2525 0%, #6f1818 100%);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(122,31,31,0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    .btn-secondary {
+      background: #efe3c7;
+      color: var(--ink);
+      border: 1px solid rgba(166,124,45,0.35);
+    }
+
+    .btn-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+      color: #5b4a33;
+    }
+
+    .progress {
+      width: 100%;
+      height: 12px;
+      background: #eadfc8;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 1px solid rgba(166,124,45,0.25);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      transition: width 0.3s ease;
+    }
+
+    .question-box {
+      background: rgba(166,124,45,0.06);
+      border: 1px solid rgba(166,124,45,0.22);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .question-label {
+      color: var(--accent);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .question-text {
+      font-size: 1.28rem;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .answers {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .answer-btn {
+      text-align: left;
+      width: 100%;
+      background: #fffdf7;
+      border: 1px solid rgba(166,124,45,0.35);
+      color: var(--ink);
+      padding: 14px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: 0.2s ease;
+    }
+
+    .answer-btn:hover {
+      background: #f9f2e4;
+      transform: translateY(-1px);
+    }
+
+    .answer-btn.correct {
+      background: rgba(47,107,59,0.12);
+      border-color: rgba(47,107,59,0.6);
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    .answer-btn.wrong {
+      background: rgba(155,45,45,0.10);
+      border-color: rgba(155,45,45,0.55);
+      color: var(--red);
+      font-weight: bold;
+    }
+
+    .answer-btn.dimmed {
+      opacity: 0.75;
+    }
+
+    .feedback {
+      min-height: 34px;
+      margin-top: 14px;
+      font-size: 1rem;
+      line-height: 1.5;
+      padding: 10px 12px;
+      border-radius: 12px;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: rgba(47,107,59,0.10);
+      color: var(--green);
+      border: 1px solid rgba(47,107,59,0.25);
+    }
+
+    .feedback.bad {
+      background: rgba(155,45,45,0.08);
+      color: var(--red);
+      border: 1px solid rgba(155,45,45,0.22);
+    }
+
+    .next-wrap {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .result-score {
+      text-align: center;
+      font-size: 2.3rem;
+      color: var(--accent);
+      margin: 10px 0 6px;
+    }
+
+    .result-text {
+      text-align: center;
+      font-size: 1.08rem;
+      line-height: 1.7;
+      max-width: 700px;
+      margin: 0 auto 18px;
+      color: #5d4a32;
+    }
+
+    .final-box {
+      background: rgba(166,124,45,0.08);
+      border: 1px solid rgba(166,124,45,0.28);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 16px;
+      line-height: 1.7;
+    }
+
+    .small-note {
+      text-align: center;
+      color: #6f5a3d;
+      font-size: 0.95rem;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .title {
+        font-size: 1.6rem;
+      }
+
+      .question-text {
+        font-size: 1.12rem;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .result-score {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ornament"></div>
+
+  <div class="app">
+    <!-- Стартовый экран -->
+    <section id="startScreen" class="screen active">
+      <div class="card hero">
+        <div class="hero-badge">День славянской письменности и культуры</div>
+        <h1 class="title">Диалектные слова России</h1>
+        <p class="subtitle">
+          Интерактивная игра в духе славянской книжной традиции.
+          Вспомним, что язык — это живая память народа, а путь к слову
+          открыли просветители <strong>Кирилл и Мефодий</strong>.
+        </p>
+
+        <div class="saints">
+          <div class="saint-box">
+            <span class="icon">📜</span>
+            <strong>Кирилл</strong><br>
+            создатель славянской азбуки
+          </div>
+          <div class="saint-box">
+            <span class="icon">📘</span>
+            <strong>Мефодий</strong><br>
+            просветитель и хранитель книжной культуры
+          </div>
+        </div>
+
+        <div class="info-block">
+          <strong>Правила игры:</strong><br>
+          Вам будут предложены вопросы по диалектным словам из разных регионов России.
+          Выберите правильный ответ. В конце вы увидите свой результат.
+        </div>
+
+        <div class="btn-wrap">
+          <button class="btn btn-primary" onclick="startGame()">Начать игру</button>
+        </div>
+
+        <div class="small-note">
+          Подходит для прохождения со смартфона после сканирования QR-кода.
+        </div>
+      </div>
+    </section>
+
+    <!-- Экран викторины -->
+    <section id="quizScreen" class="screen">
+      <div class="card">
+        <div class="quiz-top">
+          <div><strong>Тема:</strong> славянская письменность и живое слово России</div>
+          <div><strong>Вопрос:</strong> <span id="currentNum">1</span> / <span id="totalNum">1</span></div>
+        </div>
+
+        <div class="progress">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+        <div class="question-box">
+          <div class="question-label">Вопрос</div>
+          <p id="questionText" class="question-text"></p>
+        </div>
+
+        <div id="answersBox" class="answers"></div>
+
+        <div id="feedback" class="feedback"></div>
+
+        <div class="next-wrap">
+          <button id="nextBtn" class="btn btn-secondary" onclick="nextQuestion()" style="display:none;">
+            Далее
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Финальный экран -->
+    <section id="resultScreen" class="screen">
+      <div class="card">
+        <div class="hero-badge">Итог игры</div>
+        <h2 class="title">Слово — живая память народа</h2>
+        <div id="finalScore" class="result-score">0 / 0</div>
+        <p id="finalText" class="result-text"></p>
+
+        <div class="final-box">
+          <strong>Помните:</strong><br>
+          Праздник славянской письменности и культуры напоминает нам,
+          что язык соединяет прошлое и настоящее. Диалектные слова —
+          это не просто редкие названия, а живая история народной речи,
+          культуры и быта.
+        </div>
+
+        <div class="btn-wrap">
+          <button class="btn btn-primary" onclick="restartGame()">Сыграть ещё раз</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "Как в Астрахани называют швабру?",
+        options: ["лентяйка", "вехотка", "мультифора", "сигнашка"],
+        correct: "лентяйка"
+      },
+      {
+        question: "Как в Астрахани называют стрекоз?",
+        options: ["карги", "коромыслики", "бамбошки", "зады"],
+        correct: "коромыслики"
+      },
+      {
+        question: "Как в Астрахани называют ворон?",
+        options: ["карги", "жерделы", "демьянки", "своротки"],
+        correct: "карги"
+      },
+      {
+        question: "Что означает выражение «хурды-мурды»?",
+        options: ["личные вещи, пожитки", "быстрая еда", "громкий смех", "далёкая дорога"],
+        correct: "личные вещи, пожитки"
+      },
+      {
+        question: "Как в Астрахани называют баклажаны?",
+        options: ["синенькие", "гарбузы", "демьянки", "помидоры"],
+        correct: "демьянки"
+      },
+      {
+        question: "Что означает слово «ерик»?",
+        options: ["маленькая речка", "кочан капусты", "поворот", "маленький киоск"],
+        correct: "маленькая речка"
+      },
+      {
+        question: "Как в Иркутской области называют файл для документов?",
+        options: ["сезонка", "мультифора", "сигнашка", "комок"],
+        correct: "мультифора"
+      },
+      {
+        question: "Что означает слово «вехотка»?",
+        options: ["швабра", "мочалка", "варежка", "корзина"],
+        correct: "мочалка"
+      },
+      {
+        question: "Что такое «вилок»?",
+        options: ["маленькая речка", "подбородок", "кочан капусты", "помпон"],
+        correct: "кочан капусты"
+      },
+      {
+        question: "Что в некоторых регионах называют словом «зады»?",
+        options: ["грязь", "окраину", "контейнеры", "проездной"],
+        correct: "окраину"
+      },
+      {
+        question: "Что означает слово «баский» в Кировской области?",
+        options: ["быстрый", "красивый", "храбрый", "весёлый"],
+        correct: "красивый"
+      },
+      {
+        question: "Что значит «керкать»?",
+        options: ["смеяться", "раздвигать", "кашлять", "работать"],
+        correct: "кашлять"
+      },
+      {
+        question: "Что такое «чушка»?",
+        options: ["подбородок", "баклажан", "киоск", "поворот"],
+        correct: "подбородок"
+      },
+      {
+        question: "Что значит «ссопеть»?",
+        options: ["быстро съесть", "долго работать", "громко пить суп", "растираться мочалкой"],
+        correct: "быстро съесть"
+      },
+      {
+        question: "Что значит «шоркаться»?",
+        options: ["много работать", "растираться мочалкой", "смеяться", "раздвигать"],
+        correct: "растираться мочалкой"
+      },
+      {
+        question: "Что значит «пластаться»?",
+        options: ["много работать", "без сдачи", "ехать далеко", "кашлять"],
+        correct: "много работать"
+      },
+      {
+        question: "Что означает «расшеперить»?",
+        options: ["раздвинуть", "свернуть", "сжать", "закрыть"],
+        correct: "раздвинуть"
+      },
+      {
+        question: "Как на юге России называют баклажаны?",
+        options: ["демьянки", "синенькие", "жерделы", "помидоры"],
+        correct: "синенькие"
+      },
+      {
+        question: "Что означает слово «гарбуз»?",
+        options: ["абрикос", "кабачок", "тыква", "баклажан"],
+        correct: "тыква"
+      },
+      {
+        question: "Что такое «жердела»?",
+        options: ["абрикосы", "яблоки", "тыквы", "сливы"],
+        correct: "абрикосы"
+      },
+      {
+        question: "Что значит выражение «под расчет»?",
+        options: ["с запасом", "без сдачи", "в долг", "на скорую руку"],
+        correct: "без сдачи"
+      },
+      {
+        question: "Что значит «шваркать»?",
+        options: ["делать что-то очень круто", "громко тянуть горячий суп", "очень быстро есть", "далеко ехать"],
+        correct: "громко тянуть горячий суп"
+      },
+      {
+        question: "Что значит «бахать»?",
+        options: ["кашлять", "делать что-то невероятно круто", "работать без отдыха", "пачкать одежду"],
+        correct: "делать что-то невероятно круто"
+      },
+      {
+        question: "Как в Омске называют лапшу быстрого приготовления?",
+        options: ["чойс", "вилок", "комок", "сезонка"],
+        correct: "чойс"
+      },
+      {
+        question: "Что в Омске означает слово «орать»?",
+        options: ["кричать", "смеяться", "ругаться", "звать кого-то"],
+        correct: "смеяться"
+      },
+      {
+        question: "Что означает слово «сигнашка»?",
+        options: ["поворот", "проездной", "сигнализация автомобиля", "файл для документов"],
+        correct: "сигнализация автомобиля"
+      },
+      {
+        question: "Что значит слово «курмыши» в Самаре?",
+        options: ["отдалённое место", "грязная улица", "рынок", "помпоны"],
+        correct: "отдалённое место"
+      },
+      {
+        question: "Что такое «шарушки»?",
+        options: ["помидоры", "катышки на шерстяной одежде", "коробки для яиц", "мусорные баки"],
+        correct: "катышки на шерстяной одежде"
+      },
+      {
+        question: "Что называли словом «сезонка»?",
+        options: ["проездной", "файл", "шапку", "киоск"],
+        correct: "проездной"
+      },
+      {
+        question: "В чём, по местному выражению, продаются яйца?",
+        options: ["в корзинках", "в кассетах", "в футлярах", "в коробушках"],
+        correct: "в кассетах"
+      },
+      {
+        question: "Как иногда называют помидор?",
+        options: ["помидора", "жердела", "своротка", "вехотка"],
+        correct: "помидора"
+      },
+      {
+        question: "Что такое «бамбошки»?",
+        options: ["помпоны", "катышки", "мусорные контейнеры", "киоски"],
+        correct: "помпоны"
+      },
+      {
+        question: "Что означает слово «мяшей»?",
+        options: ["грязь", "каша", "мелкий дождь", "трава"],
+        correct: "грязь"
+      },
+      {
+        question: "Что называют «бачками»?",
+        options: ["маленькие киоски", "мусорные контейнеры", "коробки с яйцами", "реки"],
+        correct: "мусорные контейнеры"
+      },
+      {
+        question: "Что означает слово «своротка»?",
+        options: ["поворот", "окраина", "тропинка", "речка"],
+        correct: "поворот"
+      },
+      {
+        question: "Что такое «комок»?",
+        options: ["помпон", "маленький киоск", "клубок шерсти", "проездной"],
+        correct: "маленький киоск"
+      }
+    ];
+
+    let shuffledQuestions = [];
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    const startScreen = document.getElementById("startScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const questionText = document.getElementById("questionText");
+    const answersBox = document.getElementById("answersBox");
+    const feedback = document.getElementById("feedback");
+    const nextBtn = document.getElementById("nextBtn");
+    const currentNum = document.getElementById("currentNum");
+    const totalNum = document.getElementById("totalNum");
+    const progressBar = document.getElementById("progressBar");
+    const finalScore = document.getElementById("finalScore");
+    const finalText = document.getElementById("finalText");
+
+    function shuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function startGame() {
+      shuffledQuestions = shuffle(questions).slice(0, 18); // можно поменять на 20, 24 и т.д.
+      currentQuestion = 0;
+      score = 0;
+      answered = false;
+
+      startScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      quizScreen.classList.add("active");
+
+      totalNum.textContent = shuffledQuestions.length;
+      showQuestion();
+    }
+
+    function showQuestion() {
+      answered = false;
+      feedback.className = "feedback";
+      feedback.textContent = "";
+      nextBtn.style.display = "none";
+
+      const q = shuffledQuestions[currentQuestion];
+      currentNum.textContent = currentQuestion + 1;
+      progressBar.style.width = ((currentQuestion) / shuffledQuestions.length) * 100 + "%";
+      questionText.textContent = q.question;
+
+      const options = shuffle(q.options);
+      answersBox.innerHTML = "";
+
+      options.forEach(option => {
+        const btn = document.createElement("button");
+        btn.className = "answer-btn";
+        btn.textContent = option;
+        btn.onclick = () => selectAnswer(btn, option, q.correct);
+        answersBox.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(button, selected, correct) {
+      if (answered) return;
+      answered = true;
+
+      const allButtons = document.querySelectorAll(".answer-btn");
+
+      allButtons.forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent === correct) {
+          btn.classList.add("correct");
+        } else if (btn === button && selected !== correct) {
+          btn.classList.add("wrong");
+        } else {
+          btn.classList.add("dimmed");
+        }
+      });
+
+      if (selected === correct) {
+        score++;
+        feedback.className = "feedback show ok";
+        feedback.innerHTML = "Верно! Это правильный ответ.";
+      } else {
+        feedback.className = "feedback show bad";
+        feedback.innerHTML = `Неверно. Правильный ответ: <strong>${correct}</strong>.`;
+      }
+
+      nextBtn.style.display = "inline-block";
+      progressBar.style.width = ((currentQuestion + 1) / shuffledQuestions.length) * 100 + "%";
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion < shuffledQuestions.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      quizScreen.classList.remove("active");
+      resultScreen.classList.add("active");
+
+      finalScore.textContent = `${score} / ${shuffledQuestions.length}`;
+
+      let text = "";
+      if (score === shuffledQuestions.length) {
+        text = "Превосходно! Вы блестяще чувствуете живое слово России и бережно относитесь к культурному наследию языка.";
+      } else if (score >= Math.ceil(shuffledQuestions.length * 0.8)) {
+        text = "Очень хороший результат! Вы отлично ориентируетесь в диалектных словах и понимаете богатство народной речи.";
+      } else if (score >= Math.ceil(shuffledQuestions.length * 0.5)) {
+        text = "Хорошая работа! Вы уже многое знаете, но язык России ещё хранит для вас немало открытий.";
+      } else {
+        text = "Это только начало пути. Попробуйте ещё раз: диалектные слова помогают увидеть, насколько богат и выразителен русский язык.";
+      }
+
+      finalText.textContent = text;
+    }
+
+    function restartGame() {
+      resultScreen.classList.remove("active");
+      startGame();
+    }
+  </script>
+</body>
+</html>
